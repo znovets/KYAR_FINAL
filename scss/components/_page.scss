@@ -1,0 +1,87 @@
+@use '../abstracts' as *;
+
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  font-family: $font-main; 
+  line-height: 1.36;  
+
+  &--tire-track {
+    background: url('../images/backgrounds/tire-track.png') no-repeat calc(50% + 335px) -21px / 1262px 1751px;
+
+    @include media-up('design') {
+      background-position: right -6px top -21px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    --duration: 0s;
+  }
+
+  &__main {
+    flex: 1 0 auto;
+  }
+
+  &__hero {
+    margin-top: $space-61;
+  }
+
+  // Figma: кнопка hero заканчивается на 668, секция с 792
+  &__selection {
+    margin-top: $space-124;
+  }
+
+  &__feedback {
+    margin-top: $space-106;
+  }
+
+  &__categories {
+    margin-top: $space-81;
+  }
+
+  &__actual {
+    margin-top: $space-30;
+  }
+
+  &__special {
+    margin-top: $space-76;
+  }
+
+  &__contacts {
+    margin-top: (-$space-105);
+  }
+
+  @include media('mobile') {
+    &__hero,
+    &__selection {
+      margin-top: $space-40;
+    }
+
+    &__categories {
+      margin-top: $space-60;
+    }
+
+    &__special {
+      margin-top: $space-50;
+    }
+
+    &__contacts {
+      margin-top: (-$space-80);
+    }
+  }
+
+  @include media('phone') {
+    &__hero {
+      margin-top: $space-30;
+    }
+
+    &__categories {
+      margin-top: $space-40;
+    }
+
+    &__actual {
+      margin-top: $space-50;
+    }
+  }
+}

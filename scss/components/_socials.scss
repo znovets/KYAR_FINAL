@@ -1,0 +1,49 @@
+@use '../abstracts' as *;
+
+.socials {
+  display: flex;
+  align-items: center;
+  gap: $space-25;
+
+  &--lg {
+    gap: $space-15;
+  }
+
+  &__link {
+    display: block;
+    border-radius: 50%;
+    color: $color-dark;
+    transition: opacity $transition, color $transition;
+
+    &:hover,
+    &:focus-visible {
+      color: $color-accent;
+    }
+
+    &--muted {
+      opacity: 0.5;
+
+      &:hover,
+      &:focus-visible {
+        opacity: 1;
+      }
+    }
+  }
+
+  &__icon {
+    display: block;
+    width: 25px;
+    height: 25px;
+
+    &--lg {
+      width: 30px;
+      height: 30px;
+    }
+  }
+
+  @include media('phone') {
+    &--lg {
+      gap: $space-12;
+    }
+  }
+}

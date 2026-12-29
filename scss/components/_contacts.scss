@@ -1,0 +1,205 @@
+@use '../abstracts' as *;
+
+.contacts {
+  position: relative;
+  min-height: 1172px; 
+  padding: $space-228 0 $space-80;
+
+  &__map {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: $color-line;
+  }
+
+  &__map-frame {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center bottom;  
+  }
+
+  &__content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: flex-start;
+    gap: $space-53;
+  }
+
+  &__card {
+    width: 383px;
+    padding: $space-16 $space-16 $space-24;
+    border-radius: $radius;
+    background: $color-white;
+    box-shadow: $shadow-card;
+
+    &--info {
+      padding: $space-16 $space-14 $space-24 $space-18;
+    }
+  }
+
+  &__logo {
+    display: block;
+    width: 197px;
+    height: 99px;
+    margin: $space-40 0 $space-52 $space-75;
+  }
+
+  &__title {
+    margin: 0 0 $space-8;
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 33px;
+    letter-spacing: letter-spacing(-0.5%);
+    color: $color-heading;
+  }
+
+  &__subtitle {
+    margin: 0 0 $space-15;
+    font-size: 14px;
+    line-height: 20px;
+    color: $color-muted;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    margin: 0 0 $space-20;
+    padding: $space-5 0 0;  
+  }
+
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: $space-29;
+    min-height: 40px;
+
+  
+    &--address {
+      min-height: 76px;
+      padding-bottom: $space-7;
+    }
+  }
+
+  &__item-icon {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    color: $color-accent;
+  }
+
+  &__item-link {
+    font-size: 18px;
+    line-height: 25px;
+    color: $color-dark;
+    text-decoration: none;
+    transition: color $transition;
+
+    &:hover,
+    &:focus-visible {
+      color: $color-accent;
+    }
+  }
+
+  &__socials {
+    margin-bottom: $space-27;
+  }
+
+  &__form {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: $space-15;
+  }
+
+ 
+  &__field {
+    width: 100%;
+  }
+
+  &__btn {
+    width: 100%;
+  }
+
+
+  &__message {
+    text-align: center;
+
+    &:empty {
+      position: absolute;
+    }
+  }
+
+  @include media('laptop') {
+    &__content {
+      gap: $space-30;
+    }
+
+    &__card {
+      width: 360px;
+    }
+  }
+
+  @include media('tablet') {
+    &__logo {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    min-height: auto;
+    padding-top: $space-180;
+
+    &__content {
+      flex-wrap: wrap;
+    }
+
+    &__card {
+      flex: 1 1 320px;
+    }
+  }
+
+  @include media('mobile') {
+    padding: $space-140 0 $space-50;
+
+    &__content {
+      flex-direction: column;
+    }
+
+    &__card {
+      width: 100%;
+      flex: none;
+    }
+
+    &__logo {
+      margin-bottom: $space-30;
+    }
+
+    &__item {
+      gap: $space-18;
+    }
+  }
+
+  @include media('phone') {
+    padding-top: $space-120;
+
+    &__card {
+      padding: $space-20 $space-14;
+    }
+
+    &__title {
+      font-size: 22px;
+    }
+
+    &__item-link {
+      font-size: 15px;
+      line-height: 22px;
+    }
+
+    &__item {
+      gap: $space-14;
+    }
+  }
+}

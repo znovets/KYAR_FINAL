@@ -1,0 +1,151 @@
+@use 'sass:color';
+
+$font-main: 'Open Sans', sans-serif;
+$font-title: 'Montserrat', sans-serif;
+$font-text: 'Raleway', sans-serif;
+$font-promo: 'Jost', sans-serif;  
+$font-button: 'Rubik', sans-serif; 
+$font-extra: 'Inter', sans-serif;
+
+$color-dark: #4f4f4f;
+$color-accent: #f05454; 
+$color-accent-dark: color.adjust($color-accent, $lightness: -10%);
+$color-heading: #151d0c;
+$color-muted: #8a8e85;
+$color-dark-deep: #3f3f3f;
+$color-photo-strip: #0f0f0f;
+$color-black: #121212;
+$color-navy: #0b132a;
+
+$color-white: #fff;
+$color-off-white: #fefefe;  
+$color-surface: #fcfcfc;
+$color-bg: #f5f5f5;  
+$color-gray-bg: #f1f1f1;  
+
+$color-border: #d9d9d9; 
+$color-photo-glow: #999;  
+$color-overlay: rgba(0, 0, 0, 0.5);  
+$color-line: #e5e7eb;  
+
+$color-input-bg: #fcfcfd;
+$color-input-border: #e0e0e0;
+$color-input-text: #313650;
+$color-input-dark: #1a203d;  
+$color-input-placeholder: rgba($color-input-dark, 0.3);  
+$color-placeholder: #999;  
+$color-success: #13bd38;
+$color-success-text: #0c7d25;  
+$color-error: #ff3654;
+$color-error-dark: color.adjust($color-error, $lightness: -15%);  
+$color-checkbox-border: #d1d1d6;
+$color-checkbox-text: #2c2c2e;
+$color-chip-icon: #6b6d81;
+
+$color-footer-text: #6b7280;
+$color-footer-heading: #4b5663;
+$color-date: #30475e; 
+
+$radius-sm: 2px;
+$radius: 4px;
+$radius-photo: 12px;  
+$radius-md: 13px;  
+$radius-lg: 14px;
+
+$shadow-section: 0 28px 104px rgba(41, 41, 41, 0.15);
+$shadow-card: 0 0 45px rgba(41, 41, 41, 0.15);
+$shadow-card-hover: 0 10px 45px rgba(41, 41, 41, 0.25);
+$shadow-btn: 0 0 15px rgba(0, 0, 0, 0.25);
+$shadow-form: 0 0 104px rgba(41, 41, 41, 0.15);
+$shadow-glow: 0 (-18px) 45px (-18px) rgba(245, 56, 56, 0.45), 0 18px 45px (-18px) rgba(245, 56, 56, 0.45);
+$shadow-logo: drop-shadow(0 0 2px rgba(0, 0, 0, 0.05)); 
+$shadow-header: 0 0 12px rgba(0, 0, 0, 0.04), 0 12px 12px rgba(0, 0, 0, 0.04);
+$shadow-menu: 0 12px 30px rgba(0, 0, 0, 0.12);
+$shadow-accent: 0 28px 104px rgba($color-accent, 0.25);
+$shadow-promo: 0 1px 3px rgba(0, 0, 0, 0.05);
+$shadow-promo-img: drop-shadow(20px 10px 10px rgba(0, 0, 0, 0.3)); 
+$shadow-title: 0 2px 0 rgba(34, 34, 34, 0.1); 
+$shadow-range-focus: 0 0 0 3px rgba($color-accent, 0.3); 
+
+
+$transition: var(--duration, 0.2s) ease;
+$transition-slide: var(--duration, 0.4s) ease;
+
+$breakpoints: (
+  'design': 1920px,    
+  'wide': 1679.98px,     
+  'laptop': 1440.98px,
+  'desktop': 1279.98px,
+  'tablet': 1023.98px,   
+  'mobile': 767.98px,
+  'phone': 479.98px,
+);
+
+$space-0-5: 0.5px; 
+$space-1: 1px; 
+$space-2: 2px;  
+$space-2-5: 2.5px; 
+$space-3: 3px;  
+$space-3-5: 3.5px;  
+$space-4: 4px;  
+$space-5: 5px;  
+$space-5-5: 5.5px; 
+$space-6: 6px; 
+$space-7: 7px;  
+$space-8: 8px;  
+$space-9: 9px; 
+$space-10: 10px;  
+$space-11: 11px; 
+$space-12: 12px;  
+$space-14: 14px;  
+$space-15: 15px;  
+$space-16: 16px; 
+$space-17: 17px; 
+$space-18: 18px;  
+$space-19: 19px;  
+$space-20: 20px;  
+$space-21: 21px;  
+$space-22: 22px; 
+$space-23: 23px;  
+$space-24: 24px;  
+$space-25: 25px;  
+$space-26: 26px;  
+$space-27: 27px;  
+$space-28: 28px; 
+$space-29: 29px;  
+$space-30: 30px;  
+$space-32: 32px;  
+$space-34: 34px;  
+$space-35: 35px;  
+$space-40: 40px;  
+$space-40-33: 40.33px;  
+$space-41: 41px;  
+$space-44: 44px;  
+$space-45: 45px;  
+$space-46: 46px;  
+$space-48: 48px;  
+$space-50: 50px; 
+$space-52: 52px;  
+$space-53: 53px;  
+$space-55: 55px;  
+$space-60: 60px; 
+$space-61: 61px; 
+$space-69: 69px;  
+$space-70: 70px;  
+$space-75: 75px;  
+$space-76: 76px;  
+$space-80: 80px;  
+$space-81: 81px;  
+$space-88: 88px; 
+$space-90: 90px;  
+$space-105: 105px;  
+$space-106: 106px;  
+$space-109: 109px;  
+$space-110: 110px;  
+$space-120: 120px;  
+$space-124: 124px;  
+$space-140: 140px;  
+$space-180: 180px;  
+$space-200: 200px;  
+$space-228: 228px;  
+$space-509: 509px;  

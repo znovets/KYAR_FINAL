@@ -1,0 +1,6 @@
+@use 'sass:math';
+
+@function letter-spacing($percent) {
+  @return ($percent / 100%) * 1em;
+}
+

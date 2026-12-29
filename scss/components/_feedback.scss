@@ -1,0 +1,145 @@
+@use '../abstracts' as *;
+
+.feedback {
+  &__content {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    min-height: 233px;
+    padding: $space-69 $space-19 0 $space-60;
+    border-radius: $radius;
+    background: $color-white;
+    box-shadow: $shadow-form;
+  }
+
+  &__title {
+    flex-shrink: 0;
+    width: 505px;
+    margin: (-$space-5) $space-28 0 0;  
+    font-family: $font-main;
+    font-size: 35px;
+    font-weight: 700;
+    line-height: 45px;
+    color: $color-navy;
+  }
+
+  &__title--footer {
+    width: 493px;
+    margin-top: (-$space-2);
+    margin-right: $space-41;
+  }
+
+  &__form {
+    display: flex;
+    flex-grow: 1;
+    min-width: 0;
+    align-items: flex-start;
+    gap: $space-10;
+  }
+
+  &__field {
+    flex-shrink: 1;
+    width: 355px;
+  }
+
+  &__btn {
+    flex-shrink: 0;
+    width: 243px;
+    height: 42px;
+    margin: $space-32 0 0 auto;
+  }
+
+  &__btn--footer {
+    height: 60px;
+    margin: $space-17 $space-26 0 auto;
+  }
+
+  &__message {
+    position: absolute;
+    bottom: 28px;
+    left: 593px;
+  }
+
+  @include media('laptop') {
+    &__content {
+      flex-wrap: wrap;
+      gap: $space-24;
+      padding: $space-40 $space-40 $space-44;
+    }
+
+    &__message {
+      bottom: 14px;
+      left: 40px;
+    }
+
+    &__title {
+      flex-basis: 100%;
+      width: auto;
+      margin: 0;
+    }
+
+    &__form {
+      flex-basis: 100%;
+    }
+
+    &__btn--footer {
+      margin-right: 0;
+    }
+  }
+
+  @include media('tablet') {
+    &__form {
+      flex-wrap: wrap;
+    }
+
+    &__field {
+      width: calc(50% - 5px);
+    }
+  }
+
+  @include media('mobile') {
+    &__content {
+      padding: $space-40 $space-30 $space-44;
+    }
+
+    &__message {
+      left: 30px;
+    }
+
+    &__title {
+      font-size: 28px;
+      line-height: 1.25;
+    }
+
+    &__form {
+      flex-direction: column;
+    }
+
+    &__field {
+      width: 100%;
+    }
+
+    &__btn,
+    &__btn--footer {
+      margin: 0;
+    }
+  }
+
+  @include media('phone') {
+    &__content {
+      padding: $space-30 $space-20 $space-44;
+    }
+
+    &__message {
+      left: 20px;
+    }
+
+    &__title {
+      font-size: 24px;
+    }
+
+    &__btn {
+      width: 100%;
+    }
+  }
+}

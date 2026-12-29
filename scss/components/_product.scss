@@ -1,0 +1,368 @@
+@use '../abstracts' as *;
+
+.product {
+  padding: $space-14 0 $space-44;
+
+  &__back {
+    display: flex;
+    align-items: center;
+    gap: $space-4;
+    width: max-content;
+    height: 48px;
+    margin: 0 0 $space-14 max(0px, calc(50% - $space-509));
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 24px;
+    color: $color-accent;
+    text-decoration: none;
+    transition: opacity $transition;
+
+    &::before {
+      content: '';
+      width: 24px;
+      height: 24px;
+      background-color: currentColor;
+      @include icon-mask(url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z'/%3E%3C/svg%3E"));
+    }
+
+    &:hover,
+    &:focus-visible {
+      opacity: 0.8;
+    }
+  }
+
+  &__content {
+    display: flex;
+    align-items: flex-start;
+    gap: $space-45;
+    max-width: 1018px;
+    margin: 0 auto;
+    padding-left: $space-8;  
+  }
+
+  &__left {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex: 0 1 540px;  
+    min-width: 0;
+  }
+
+  &__image-box {
+    width: 100%;
+    height: 430px;
+    margin-bottom: $space-19;
+    border-radius: $radius;
+    overflow: hidden;
+  }
+
+  &__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__title {
+    display: flex;
+    align-items: center;
+    max-width: 424px;
+    min-height: 89px;
+    margin: 0 0 $space-15;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 33px;
+    letter-spacing: letter-spacing(-0.5%);
+    color: $color-heading;
+  }
+
+  &__buy-row {
+    display: flex;
+    align-items: center;
+    gap: $space-10;
+    margin-bottom: $space-15;
+  }
+
+  &__price-box {
+    display: flex;
+    align-items: center;
+    gap: $space-15;
+    min-width: 209px;
+    height: 44px;
+    padding: 0 $space-7 0 $space-19;
+    border-radius: $radius;
+    box-shadow: inset 0 0 0 1px $color-bg;
+    background: $color-white;
+    font-size: 24px;
+    line-height: 33px;
+  }
+
+  &__price-label {
+    min-width: 71px;
+    font-weight: 700;
+    color: $color-heading;
+  }
+
+  &__price-value {
+    font-weight: 400;
+    color: $color-accent;
+    white-space: nowrap;
+  }
+
+  &__price-currency {
+    font-weight: 700;
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+  }
+
+  &__action-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: $space-10;
+    border: 0;
+    border-radius: $radius;
+    background: transparent;
+    color: $color-dark;
+    cursor: pointer;
+    transition: color $transition, background-color $transition;
+
+    &:hover,
+    &:focus-visible {
+      background: $color-bg;
+      color: $color-accent;
+    }
+
+    &--active {
+      color: $color-accent;
+    }
+  }
+
+  &__action-icon {
+    width: 20px;
+    height: 19px;
+
+    &--bookmark {
+      width: 14px;
+      height: 18px;
+    }
+  }
+
+  &__btn {
+    width: 355px;
+  }
+
+  &__right {
+    flex: 0 1 425px;
+    min-width: 0;
+  }
+
+  &__subtitle {
+    margin: 0 0 $space-15;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 34px;
+    letter-spacing: letter-spacing(-0.5%);
+    color: $color-heading;
+  }
+
+  &__description {
+    margin: 0;
+    font-size: 18px;
+    line-height: 25px;
+    color: $color-muted;
+    overflow-wrap: anywhere;
+  }
+
+  &__tabs {
+    width: 355px;
+    margin: $space-24 0 $space-15;
+  }
+
+  &__tab {
+    flex-shrink: 0;
+    width: 174px;
+    padding: 0;
+
+    &--analogs {
+      width: 75px;
+    }
+
+    &--reviews {
+      width: 82px;
+    }
+  }
+
+  &__panel {
+    display: none;
+    min-height: 266px;
+    padding: $space-10;
+    border-radius: $radius;
+    background: $color-white;
+    box-shadow: inset 0 0 0 1px $color-gray-bg, $shadow-card;
+
+    &--active {
+      display: block;
+    }
+  }
+
+  &__panel-title {
+    margin: 0 0 $space-12;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 25px;
+    letter-spacing: letter-spacing(-0.5%);
+    color: $color-dark;
+  }
+
+  &__specs {
+    display: flex;
+    flex-direction: column;
+    padding: 0 0 0 $space-1;
+  }
+
+  &__spec {
+    font-size: 14px;
+    line-height: 19px;
+    letter-spacing: letter-spacing(-0.5%);
+    color: $color-dark;
+  }
+
+  &__spec-value {
+    font-weight: 600;
+  }
+
+  @include media('tablet') {
+    &__back {
+      margin-left: -$space-8;
+    }
+
+    &__content {
+      gap: $space-24;
+      padding-left: 0;
+    }
+
+    &__tabs {
+      flex-wrap: wrap;
+      width: max-content;
+      max-width: 100%;
+      gap: $space-6;
+    }
+
+    &__tab,
+    &__tab--analogs,
+    &__tab--reviews {
+      width: auto;
+      padding: 0 $space-12;
+    }
+
+    &__left,
+    &__right {
+      flex: 1 1 0;
+    }
+
+    &__image-box {
+      height: 320px;
+    }
+
+    &__buy-row {
+      flex-wrap: wrap;
+      gap: $space-16;
+    }
+
+    &__price-box {
+      font-size: 20px;
+    }
+
+    &__btn {
+      max-width: 100%;
+    }
+
+    &__description {
+      font-size: 16px;
+      line-height: 1.4;
+    }
+
+    &__panel {
+      padding: $space-16;
+    }
+  }
+
+  @include media('mobile') {
+    &__content {
+      flex-direction: column;
+    }
+
+    &__left,
+    &__right {
+      flex: none;
+      width: 100%;
+    }
+
+    &__image-ox {
+      max-width: 540px;
+      height: 380px;
+    }
+
+    &__title,
+    &__subtitle {
+      font-size: 22px;
+    }
+  }
+
+  @include media('phone') {
+    padding-top: $space-20;
+
+    &__back {
+      margin-bottom: $space-20;
+      font-size: 16px;
+    }
+
+    &__image-box {
+      height: 260px;
+      margin-bottom: $space-18;
+    }
+
+    &__title,
+    &__subtitle {
+      font-size: 20px;
+    }
+
+    &__buy-row {
+      gap: $space-12;
+    }
+
+    &__price-box {
+      font-size: 18px;
+      gap: $space-10;
+    }
+
+    &__btn {
+      width: 100%;
+    }
+
+    &__description {
+      font-size: 15px;
+    }
+
+    &__tab,
+    &__tab--analogs,
+    &__tab--reviews {
+      height: 38px;
+      font-size: 12px;
+    }
+
+    &__panel {
+      padding: $space-16 $space-14;
+    }
+
+    &__spec {
+      font-size: 13px;
+    }
+  }
+}

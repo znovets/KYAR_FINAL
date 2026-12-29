@@ -1,0 +1,182 @@
+@use '../abstracts' as *;
+
+.catalog {
+  padding-top: $space-75;  
+
+  &__inner {
+    padding-left: $space-6;
+  }
+
+  &__title {
+    margin-bottom: $space-25;
+  }
+
+  &__content {
+    display: flex;
+    align-items: flex-start;
+    gap: $space-81;
+  }
+
+  &__sidebar {
+    flex: 0 0 375px;
+    padding: $space-21 $space-10 0;
+    border-radius: $radius;
+    background: $color-off-white;
+  }
+
+  &__filter-toggle {
+    display: none;
+    width: 100%;
+    margin-top: $space-16;
+  }
+
+  &__sidebar-title {
+    margin: 0;
+    padding: $space-5 0 $space-3;  
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 24px;
+    color: $color-accent;
+  }
+
+  &__products {
+    flex: 0 1 1104px;
+    min-width: 0;
+  }
+
+  &__status {
+    font-size: 16px;
+    line-height: 22px;
+    color: $color-dark;
+    scroll-margin-top: $space-20;
+
+    &--visible {
+      margin-bottom: $space-20;
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 261px));
+    gap: $space-20;
+  }
+
+  &__pagination {
+    position: relative;  
+    display: flex;
+    justify-content: center;
+    gap: $space-6;
+    margin-top: $space-20;
+
+    &--hidden {
+      display: none;
+    }
+  }
+
+  &__page {
+    width: 50px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: $radius;
+    background: $color-gray-bg;
+    font-size: 16px;
+    line-height: 24px;
+    color: $color-black;
+    cursor: pointer;
+    transition: background-color $transition, color $transition;
+
+    &:hover,
+    &:focus-visible {
+      color: $color-accent;
+    }
+
+    &--active,
+    &--active:hover,
+    &--active:focus-visible {
+      background: $color-accent;
+      box-shadow: $shadow-card;
+      color: $color-white;
+    }
+
+    &--active:hover,
+    &--active:focus-visible {
+      background: $color-accent-dark;
+    }
+  }
+
+  @include media('wide') {
+    &__content {
+      gap: $space-40;
+    }
+
+    &__products {
+      flex: 1;
+    }
+
+    &__grid {
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    }
+  }
+
+  @include media('laptop') {
+    &__sidebar {
+      flex-basis: 320px;
+    }
+  }
+
+  @include media('desktop') {
+    &__inner {
+      padding-left: 0;
+    }
+
+    &__content {
+      gap: $space-30;
+    }
+  }
+
+  @include media('tablet') {
+    padding-top: $space-32;
+
+    &__title {
+      height: auto;
+      margin-bottom: $space-16;
+      font-size: 30px;
+      line-height: 1.2;
+    }
+
+    &__content {
+      flex-direction: column;
+      align-items: stretch;
+      gap: $space-24;
+    }
+
+    &__sidebar {
+      flex-basis: auto;
+      padding: 0;
+    }
+
+    &__filter-toggle {
+      display: flex;
+    }
+
+    &__filter {
+      margin-top: $space-16;
+    }
+
+    &__pagination {
+      flex-wrap: wrap;
+    }
+  }
+
+  @include media('mobile') {
+    &__title {
+      font-size: 24px;
+    }
+
+    &__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: $space-12;
+    }
+  }
+}

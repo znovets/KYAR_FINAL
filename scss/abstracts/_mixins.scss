@@ -1,0 +1,72 @@
+@use 'sass:map';
+@use 'variables' as *;
+
+@mixin media($name) {
+  @if not map.has-key($breakpoints, $name) {
+    @error 'Нет брейкпоинта «#{$name}»';
+  }
+
+  @media (max-width: map.get($breakpoints, $name)) {
+    @content;
+  }
+}
+
+@mixin media-up($name) {
+  @media (min-width: (map.get($breakpoints, $name) + 0.02px)) {
+    @content;
+  }
+}
+
+
+@mixin focus-ring {
+  outline: 2px solid $color-accent;
+  outline-offset: 2px;
+}
+
+@mixin icon-mask($image) {
+  -webkit-mask-image: $image;
+  -webkit-mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  mask-image: $image;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+}
+
+@mixin stretched {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+@mixin photo-glow {
+  content: '';
+  position: absolute;
+  top: 55px;
+  left: 28.7px;
+  z-index: -1;
+  width: 203.6px;
+  max-width: calc(100% - 57px);
+  height: 200px;
+  border-radius: $radius-photo;
+  background: $color-photo-glow;
+  filter: blur(22.5px);
+  pointer-events: none;
+}
+
+@mixin photo-section {
+  position: relative;
+  overflow: hidden;
+  background-color: $color-dark;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url('../images/hero/slide-1.png') center / cover no-repeat;
+    opacity: 0.15;
+    pointer-events: none;
+  }
+}

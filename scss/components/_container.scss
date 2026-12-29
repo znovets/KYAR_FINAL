@@ -1,0 +1,15 @@
+@use '../abstracts' as *;
+
+.container {
+  width: calc(100% - 80px);
+  max-width: 1680px;
+  margin: 0 auto;
+
+  @include media('mobile') {
+    width: calc(100% - 40px);
+  }
+
+  @include media('phone') {
+    width: calc(100% - 30px);
+  }
+}

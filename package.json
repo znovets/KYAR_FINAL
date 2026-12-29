@@ -1,0 +1,13 @@
+{
+  "name": "urban-racers",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Курсовой проект: вёрстка интернет-магазина Urban Racers по макету Figma",
+  "scripts": {
+    "scss": "sass --watch scss/style.scss css/style.css --no-source-map",
+    "build": "sass scss/style.scss css/style.css --no-source-map"
+  },
+  "devDependencies": {
+    "sass": "^2.3.0"
+  }
+}

@@ -1,0 +1,26 @@
+@use '../abstracts' as *;
+
+.section-title {
+  display: flex;
+  align-items: center;
+  height: 65px;
+  font-family: $font-main;
+  font-size: 35px;
+  font-weight: 700;
+  line-height: 22px;
+  letter-spacing: -0.41px;
+  color: $color-dark;
+
+  @include media('mobile') {
+    height: auto;
+    line-height: 1.2;
+  }
+
+  &--accent {
+    color: $color-accent;
+  }
+
+  &--light {
+    color: $color-off-white;
+  }
+}

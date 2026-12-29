@@ -1,0 +1,214 @@
+@use '../abstracts' as *;
+
+.top-bar {
+  background: $color-gray-bg;
+  font-size: 14px;
+  line-height: 1.7;
+  color: $color-dark;
+
+  &__content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 48px;
+  }
+
+  &__location,
+  &__right {
+    display: flex;
+    align-items: center;
+  }
+
+  &__location {
+    gap: $space-3-5;  
+  }
+
+  &__city {
+    position: relative;
+    white-space: nowrap;
+  }
+
+  &__city-btn {
+    display: flex;
+    align-items: center;
+    gap: $space-4;
+    height: 48px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  &__city-menu {
+    position: absolute;
+    top: 100%;
+    left: -10px;
+    z-index: 1;
+    display: none;
+    flex-direction: column;
+    padding: $space-6;
+    border-radius: $radius;
+    background: $color-white;
+    box-shadow: $shadow-menu;
+
+    &--open {
+      display: flex;
+    }
+  }
+
+  &__city-option {
+    padding: $space-8 $space-10;
+    border: 0;
+    border-radius: $radius;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color $transition, color $transition;
+
+    &:hover,
+    &:focus-visible {
+      background: $color-bg;
+      color: $color-accent;
+    }
+
+    &--active {
+      background: $color-gray-bg;
+    }
+  }
+
+  &__right {
+    gap: $space-16;
+  }
+
+  &__phone,
+  &__user {
+    display: flex;
+    align-items: center;
+    gap: $space-8;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  &__phone {
+    color: $color-accent;
+    transition: opacity $transition;
+
+    &:hover,
+    &:focus-visible {
+      opacity: 0.8;
+    }
+  }
+
+
+  &__phone-number {
+    min-width: 129px;
+  }
+
+  &__user-name {
+    min-width: 167px;
+    text-align: left;
+  }
+
+  &__city-btn,
+  &__user {
+    transition: color $transition;
+
+    &:hover,
+    &:focus-visible {
+      color: $color-accent;
+    }
+  }
+
+
+  &__user {
+    gap: $space-4;
+    height: 28px;
+    padding-left: $space-16;
+    border-left: 1px solid $color-dark;
+    color: inherit;
+  }
+
+
+  &__icon {
+    width: 24px;
+    height: 24px;
+    padding: $space-2;
+
+    &--phone {
+      width: 20px;
+      height: 20px;
+      padding: $space-2-5;
+    }
+  }
+
+
+  &__arrow {
+    width: 12px;
+    height: 8px;
+    margin: 0 $space-6;
+  }
+
+  @include media('desktop') {
+    font-size: 13px;
+
+    &__right {
+      gap: $space-14;
+    }
+
+    &__phone-number,
+    &__user-name {
+      min-width: 0;
+    }
+  }
+
+  @include media('tablet') {
+    font-size: 12px;
+
+    &__right {
+      gap: $space-12;
+    }
+
+    &__user {
+      padding-left: $space-12;
+    }
+  }
+
+  @include media('mobile') {
+    &__user-name {
+      display: none;
+    }
+
+    &__right {
+      gap: $space-8;
+    }
+
+    &__user {
+      padding-left: $space-8;
+    }
+  }
+
+  @include media('phone') {
+    &__right {
+      gap: $space-6;
+    }
+
+    &__arrow {
+      margin: 0;
+    }
+
+
+    &__label {
+      display: none;
+    }
+
+    &__icon--phone {
+      display: none;
+    }
+  }
+}

@@ -1,0 +1,335 @@
+@use '../abstracts' as *;
+
+.hero {
+  overflow-x: clip;
+
+  &__content {
+    display: flex;
+    align-items: flex-start;
+    gap: $space-23;
+  }
+
+  &__info {
+    max-width: 570px;
+    width: 100%;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 3;  
+    padding-top: $space-3; 
+  }
+
+  &__title {
+    margin: 0 0 $space-40;
+    font-family: $font-title;
+    font-size: 60px;
+    font-weight: 700;
+    line-height: 73px;  
+    color: $color-dark;
+    text-shadow: $shadow-title;
+  }
+
+  &__title-accent {
+    color: $color-accent;
+  }
+
+  &__text {
+    margin: 0 0 $space-20;
+    font-family: $font-text;
+    font-size: 24px;
+    line-height: 38px;
+    color: $color-dark;
+  }
+
+  &__btn {
+    width: 355px;
+  }
+
+  &__slider {
+    flex-grow: 1;
+    min-width: 0; 
+    margin-right: calc((100% - 100vw) / 2);
+    padding-right: calc((100vw - 100%) / 2);
+  }
+
+  &__slides {
+    display: flex;
+    align-items: center;
+    transition: transform $transition-slide;
+    --slide-index: 0;
+    --slide-width: 502px;
+    transform: translateX(calc(var(--slide-index) * -1 * var(--slide-width)));
+  }
+
+  &__slide {
+    position: relative;
+    z-index: 1;  
+    flex-shrink: 0;
+    width: var(--slide-width);
+    height: 366px;
+    border-radius: $radius;
+    overflow: hidden;
+    transition: width $transition-slide, height $transition-slide, opacity $transition-slide;
+    --content-left: -22px;
+    --content-bottom: 20px;
+    --logo-width: 98px;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: $color-overlay;
+      transition: opacity $transition-slide;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    &--active {
+      z-index: 2;
+      width: 791px;
+      height: 405px;
+      margin-right: (-$space-46);
+      box-shadow: $shadow-section;
+
+      --content-left: 32px;
+      --content-bottom: 36px;
+      --logo-width: 112px;
+
+      &::after {
+        opacity: 0;
+      }
+    }
+    &--passed {
+      opacity: 0;
+    }
+  }
+
+  &__slide-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__slide-content {
+    position: absolute;
+    left: var(--content-left);
+    bottom: var(--content-bottom);
+    z-index: 2;
+    color: $color-white;
+  }
+
+  &__slide-subtitle {
+    display: block;
+    margin-bottom: $space-11;
+    font-family: $font-promo;
+    font-size: 18px;
+    line-height: 26px;
+  }
+
+  &__slide-discount {
+    display: flex;
+    align-items: flex-start;
+    gap: $space-24;
+  }
+
+  &__slide-logo {
+    width: var(--logo-width);
+    height: 49px;
+  }
+
+  &__slide-badge {
+    font-family: $font-promo;
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 40px;
+  }
+
+  &__pagination {
+    display: flex;
+    align-items: center;
+    gap: $space-5-5;
+    margin-top: $space-15;
+  }
+
+  &__bullet {
+    width: 11px;
+    height: 11px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: $color-accent;
+    cursor: pointer;
+    transition: background-color $transition, transform $transition, width $transition;
+    position: relative;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: -12px (-$space-2-5);
+    }
+
+    &:hover,
+    &:focus-visible {
+      background: $color-accent-dark;
+      transform: scale(1.2);
+    }
+
+    &--active {
+      width: 40px;
+      border-radius: $radius-lg;
+
+      &:hover,
+      &:focus-visible {
+        transform: none;
+      }
+    }
+  }
+
+  @include media('laptop') {
+    &__info {
+      max-width: 460px;
+    }
+
+    &__title {
+      font-size: 48px;
+    }
+
+    &__text {
+      font-size: 20px;
+      line-height: 32px;
+    }
+
+    &__btn {
+      width: auto;
+      padding: 0 $space-70;
+    }
+
+    &__slides {
+      --slide-width: 420px;
+    }
+
+    &__slide {
+      height: 300px;
+
+      &--active {
+        width: 650px;
+        height: 350px;
+      }
+    }
+  }
+
+  @include media('desktop') {
+    &__slides {
+      --slide-width: 29vw;
+    }
+
+    &__slide {
+      height: 21vw;
+
+      &--active {
+        width: 45vw;
+        height: 24vw;
+      }
+    }
+  }
+
+  @include media('tablet') {
+    &__content {
+      flex-direction: column;
+    }
+
+    &__info {
+      max-width: none;
+      padding-top: 0;
+    }
+
+    &__slider {
+      align-self: stretch;
+    }
+
+    &__slides {
+      --slide-width: 380px;
+    }
+
+    &__slide {
+      height: 250px;
+
+      &--active {
+        width: 560px;
+        height: 300px;
+      }
+    }
+  }
+
+  @include media('mobile') {
+    &__title {
+      font-size: 40px;
+      margin-bottom: $space-24;
+    }
+
+    &__text {
+      font-size: 18px;
+      line-height: 28px;
+    }
+
+    &__slides {
+      --slide-width: 320px;
+    }
+
+    &__slide {
+      height: 210px;
+
+      &--active {
+        width: 440px;
+        height: 260px;
+      }
+    }
+
+    &__slide--active {
+      --content-left: 20px;
+      --content-bottom: 20px;
+    }
+  }
+
+  @include media('phone') {
+    &__title {
+      font-size: 32px;
+    }
+
+    &__text {
+      font-size: 16px;
+      line-height: 25px;
+    }
+
+    &__btn {
+      width: 100%;
+      padding: 0 $space-20;
+    }
+
+    &__slides {
+      --slide-width: 260px;
+    }
+
+    &__slide {
+      height: 170px;
+
+      &--active {
+        width: 310px;
+        height: 200px;
+      }
+    }
+
+    &__slide-subtitle {
+      font-size: 13px;
+    }
+
+    &__slide-badge {
+      font-size: 18px;
+    }
+
+    &__slide-logo {
+      width: auto;
+      height: 28px;
+    }
+  }
+}

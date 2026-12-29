@@ -1,0 +1,229 @@
+@use '../abstracts' as *;
+
+.product-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  height: 391px;
+  padding: $space-20 $space-18 $space-16;
+  border-radius: $radius;
+  background: $color-white;
+  box-shadow: $shadow-card;
+  transition: box-shadow $transition, transform $transition;
+
+  &::before {
+    @include photo-glow;
+  }
+
+  &:hover,
+  &:focus-within {
+    box-shadow: $shadow-card-hover;
+    transform: translateY(-2px);
+  }
+
+  // в макете карточка «Даунпайп» другая: Montserrat, скругление 14, своя тень
+  &--alt {
+    padding: $space-18 $space-18 $space-20;
+    border-radius: $radius-lg;
+    box-shadow: $shadow-section;
+  }
+
+  // «Руль» и «Баммер» в макете без тени, с рамкой 1px
+  &--bordered {
+    box-shadow: inset 0 0 0 1px $color-gray-bg;
+  }
+
+  &--hidden {
+    display: none;
+  }
+
+  &__image {
+    display: block;
+    flex-shrink: 0;
+    height: 221px;
+    overflow: hidden;
+    border-radius: $radius;
+
+    &--alt {
+      border-radius: $radius-md;
+    }
+  }
+
+  &__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+    padding-top: $space-22;
+  }
+
+  &__title {
+    margin: 0 0 $space-8;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 25px;
+    letter-spacing: letter-spacing(-0.5%);
+    color: $color-heading;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    &--alt {
+      font-family: $font-title;
+      line-height: 22px;
+    }
+  }
+
+  &__link {
+    color: inherit;
+    text-decoration: none;
+    transition: color $transition;
+
+    &::after {
+      @include stretched;
+    }
+
+    &:hover,
+    &:focus-visible {
+      color: $color-accent;
+    }
+
+    &:focus-visible {
+      outline: none;
+
+      &::after {
+        @include focus-ring;
+      }
+    }
+  }
+
+  &__description {
+    display: -webkit-box;
+    overflow: hidden;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.4;
+    color: $color-muted;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+
+  
+    &--capitalize {
+      max-width: 215px;
+      line-height: 19px;
+      text-transform: capitalize;
+    }
+
+    &--alt {
+      max-width: 215px;
+      font-family: $font-title;
+    }
+  }
+
+  &__bottom {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-top: auto;
+  }
+
+  &__price {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 22px;
+    color: $color-heading;
+
+    &--alt {
+      font-family: $font-title;
+      line-height: 20px;
+    }
+  }
+
+  &__cart {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    margin-right: (-$space-4); 
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: $color-accent;
+    cursor: pointer;
+    transition: transform $transition, color $transition;
+
+    &:hover,
+    &:focus-visible {
+      color: $color-accent-dark;
+      transform: scale(1.1);
+    }
+
+    &--active,
+    &--active:hover,
+    &--active:focus-visible {
+      color: $color-success;
+    }
+
+    &--bordered {
+      top: 2px;
+      margin-right: 0;
+    }
+
+    &--alt {
+      top: 2px;
+    }
+  }
+
+  &__cart-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  @include media('mobile') {
+    height: auto;
+    padding: $space-12;
+
+    &__image {
+      height: auto;
+      aspect-ratio: 1;
+    }
+
+    &::before {
+      top: 12%;
+      left: 15%;
+      width: 70%;
+      height: 45%;
+    }
+
+    &__info {
+      padding-top: $space-12;
+    }
+
+    &__title {
+      font-size: 15px;
+      line-height: 20px;
+      white-space: normal;
+    }
+
+    &__description {
+      margin-bottom: $space-10;
+      font-size: 12px;
+    }
+
+    &__price {
+      font-size: 14px;
+    }
+  }
+}

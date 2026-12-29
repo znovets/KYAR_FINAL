@@ -1,0 +1,329 @@
+@use '../abstracts' as *;
+
+.categories {
+  &__content {
+    display: flex;
+    align-items: flex-start;
+    gap: $space-24;
+  }
+
+  &__aside {
+    max-width: 570px;
+    width: 100%;
+    flex-shrink: 0;
+
+    @include media-up('wide') {
+      margin-left: (-$space-1);
+    }
+  }
+
+  &__description {
+    margin: 0 0 $space-15;
+    font-family: $font-text;
+    font-size: 24px;
+    line-height: 38px;
+    color: $color-dark;
+  }
+
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    gap: $space-26;
+    max-width: 536px;
+  }
+
+  &__promo-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 108px;
+    padding: $space-20 $space-24;
+    background: $color-bg;
+    border-radius: $radius;
+    box-shadow: $shadow-promo;
+    text-decoration: none;
+    transition: box-shadow $transition;
+
+    &:hover,
+    &:focus-visible {
+      box-shadow: $shadow-accent;
+    }
+
+    &--catalog {
+      z-index: 1;
+      box-shadow: $shadow-promo, $shadow-section;
+    }
+  }
+
+  &__promo-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  &__promo-title {
+    margin-bottom: $space-10;
+    font-family: $font-main;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 30px;
+    letter-spacing: 0.2px;
+    color: $color-dark;
+  }
+
+  &__promo-link {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-16;
+    font-family: $font-main;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 15px;
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+    color: $color-accent;
+
+    &::after {
+      content: '';
+      width: 7.4px;
+      height: 12px;
+      margin-bottom: $space-1;
+      background-color: currentColor;
+      @include icon-mask(url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7.4 12'%3E%3Cpath d='M1.4 0 0 1.4 4.6 6 0 10.6 1.4 12l6-6z'/%3E%3C/svg%3E"));
+    }
+  }
+
+  &__promo-img {
+    position: absolute;
+    right: 15px;
+    top: 2px;
+    width: 106px;
+    height: 106px;
+    object-fit: contain;
+    filter: $shadow-promo-img;
+  }
+
+  &__grid {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+    max-width: 1087px;
+    margin-left: auto;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: $space-10 $space-11;
+  }
+
+  &__card {
+    display: grid;
+    grid-template-rows: 101px auto;
+    row-gap: $space-9;
+    justify-items: center;
+    height: 171px;
+    padding: $space-6;
+    background: $color-white;
+    border-radius: $radius;
+    box-shadow: $shadow-section;
+    text-align: center;
+    text-decoration: none;
+    transition: box-shadow $transition, transform $transition;
+
+    &:hover,
+    &:focus-visible {
+      box-shadow: $shadow-accent;
+      transform: translateY(-2px);
+    }
+
+    &--raised {
+      @include media-up('wide') {
+        position: relative;
+        top: -1px;
+      }
+    }
+  }
+
+  &__card-icon {
+    align-self: center;
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+
+    @include media-up('wide') {
+      align-self: start;
+      width: 68px;
+      height: 68px;
+      margin-top: $space-22;
+    }
+
+    &--high {
+      @include media-up('wide') {
+        margin-top: $space-17;
+      }
+    }
+
+    &--low {
+      @include media-up('wide') {
+        margin-top: $space-28;
+      }
+    }
+
+    &--turbo {
+      @include media-up('wide') {
+        width: 80px;
+        height: 80px;
+        margin: $space-11 0 0 $space-12;
+      }
+    }
+
+    &--brake {
+      @include media-up('wide') {
+        width: 75px;
+        height: 75px;
+        margin-top: $space-18;
+      }
+    }
+
+    &--engine {
+      @include media-up('wide') {
+        width: 72px;
+        height: 72px;
+        margin-top: $space-27;
+      }
+    }
+  }
+
+  &__card-title {
+    font-family: $font-main;
+    font-size: 14px;
+    line-height: 19px;
+    letter-spacing: letter-spacing(-0.5%);
+    color: $color-heading;
+  }
+
+  @include media('wide') {
+    &__aside {
+      max-width: 420px;
+    }
+
+    &__grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    &__card {
+      min-width: 0;
+      height: auto;
+      min-height: 171px;
+      padding-bottom: $space-12;
+    }
+
+    &__description {
+      font-size: 20px;
+      line-height: 32px;
+    }
+  }
+
+  @include media('desktop') {
+    &__card {
+      padding-right: $space-4;
+      padding-left: $space-4;
+    }
+  }
+
+  @include media('tablet') {
+    &__content {
+      flex-direction: column;
+    }
+
+    &__aside {
+      max-width: none;
+    }
+
+    &__actions {
+      max-width: none;
+      flex-direction: row;
+    }
+
+    &__promo-card {
+      flex: 1;
+    }
+
+    &__promo-title {
+      padding-right: $space-90;
+    }
+
+    &__grid {
+      width: 100%;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  @include media('mobile') {
+    &__title {
+      margin-bottom: $space-8;
+      font-size: 30px;
+    }
+
+    &__description {
+      font-size: 18px;
+      line-height: 28px;
+    }
+
+    &__actions {
+      flex-direction: column;
+    }
+
+    &__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @include media('phone') {
+    &__title {
+      font-size: 26px;
+      line-height: 32px;
+    }
+
+    &__description {
+      font-size: 16px;
+      line-height: 25px;
+    }
+
+    &__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: $space-10;
+    }
+
+    &__card {
+      min-height: 155px;
+      padding: $space-12 $space-8;
+    }
+
+    &__card-icon {
+      width: 60px;
+      height: 60px;
+      margin-bottom: $space-10;
+    }
+
+    &__card-title {
+      font-size: 12px;
+      line-height: 16px;
+    }
+
+    &__promo-card {
+      padding: $space-20;
+    }
+
+    &__promo-title {
+      padding-right: $space-60;
+      font-size: 17px;
+    }
+
+    &__promo-img {
+      right: 12px;
+      width: 64px;
+      height: 64px;
+    }
+  }
+}
